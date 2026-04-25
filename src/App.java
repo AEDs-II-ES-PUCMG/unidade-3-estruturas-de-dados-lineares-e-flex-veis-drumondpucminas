@@ -216,9 +216,55 @@ public class App {
     	// TODO
     }
     
+    
+    public static void testarPilha() {
+    
+    	String matricula = "644749";
+    	Pilha<Integer> pilhaMatricula = new Pilha<>();
+    	for (int i = 0; i < matricula.length(); i++) {
+    		int digito = Character.getNumericValue(matricula.charAt(i));
+    		boolean jaFoiInserido = false;
+    		Pilha<Integer> tempPilha = new Pilha<>();
+
+    	
+    		while (!pilhaMatricula.vazia()) {
+    			Integer item = pilhaMatricula.desempilhar();
+    			if (item == digito) {
+    				jaFoiInserido = true;
+    			}
+    			tempPilha.empilhar(item);
+    		}
+
+    		while (!tempPilha.vazia()) {
+    			pilhaMatricula.empilhar(tempPilha.desempilhar());
+    		}
+
+    		if (!jaFoiInserido) {
+    			pilhaMatricula.empilhar(digito);
+    		} else {
+    		}
+    	}
+
+    	
+    	System.out.println("\nPilha: ");
+    	Pilha<Integer> tempPilha = new Pilha<>();
+    	while (!pilhaMatricula.vazia()) {
+    		Integer elemento = pilhaMatricula.desempilhar();
+    		System.out.println(elemento);
+    		tempPilha.empilhar(elemento);
+    	}
+
+    	while (!tempPilha.vazia()) {
+    		pilhaMatricula.empilhar(tempPilha.desempilhar());
+    	}
+
+    }
+
 	public static void main(String[] args) {
 		
 		teclado = new Scanner(System.in, Charset.forName("UTF-8"));
+		
+		testarPilha();
         
 		nomeArquivoDados = "produtos.txt";
         produtosCadastrados = lerProdutos(nomeArquivoDados);
