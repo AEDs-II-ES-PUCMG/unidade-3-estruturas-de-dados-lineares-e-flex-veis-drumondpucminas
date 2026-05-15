@@ -54,7 +54,37 @@ public class Pilha<E> {
 	 */
 	public Pilha<E> subPilha(int numItens) {
 		
-		// TODO
-		return null;
+		Pilha<E> auxiliar = new Pilha<E>();
+		Pilha<E> resultado = new Pilha<E>();
+		Celula<E> atual = topo;
+
+		for (int i = 0; i < numItens; i++) {
+			if (atual == fundo) {
+				throw new IllegalArgumentException("A pilha não contém " + numItens + " elementos.");
+			}
+			auxiliar.empilhar(atual.getItem());
+			atual = atual.getProximo();
+		}
+
+		while (!auxiliar.vazia()) {
+			resultado.empilhar(auxiliar.desempilhar());
+		}
+
+		return resultado;
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder("[");
+		Celula<E> atual = topo;
+		while (atual != fundo) {
+			sb.append(atual.getItem());
+			if (atual.getProximo() != fundo) {
+				sb.append(", ");
+			}
+			atual = atual.getProximo();
+		}
+		sb.append("]");
+		return sb.toString();
 	}
 }

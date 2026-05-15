@@ -19,8 +19,11 @@ public class App {
     /** Quantidade de produtos cadastrados atualmente no vetor */
     static int quantosProdutos = 0;
 
-    /** Pilha de pedidos */
-    static Pilha<Pedido> pilhaPedidos = new Pilha<>();
+    /** Fila de pedidos aguardando processamento */
+    static Fila<Pedido> filaPedidos = new Fila<>();
+
+    /** Pilha de produtos mais recentemente pedidos */
+    static Pilha<Produto> pilhaProdutosRecentes = new Pilha<>();
         
     static void limparTela() {
         System.out.print("\033[H\033[2J");
@@ -101,7 +104,9 @@ public class App {
     	} catch (IOException excecaoArquivo) {
     		produtosCadastrados = null;
     	} finally {
-    		arquivo.close();
+    		if (arquivo != null) {
+    			arquivo.close();
+    		}
     	}
     	
     	return produtosCadastrados;
@@ -203,17 +208,37 @@ public class App {
     }
     
     /**
-     * Finaliza um pedido, momento no qual ele deve ser armazenado em uma pilha de pedidos.
+     * Finaliza um pedido, inserindo-o na fila de pedidos e empilhando seus produtos na pilha de recentes.
      * @param pedido O pedido que deve ser finalizado.
      */
     public static void finalizarPedido(Pedido pedido) {
-    	
-    	// TODO
+    	if (pedido == null) {
+    		System.out.println("Nenhum pedido em aberto para finalizar.");
+    		return;
+    	}
+    	filaPedidos.enfileirar(pedido);
+    	Produto[] produtos = pedido.getProdutos();
+    	for (int i = 0; i < pedido.getQuantosProdutos(); i++) {
+    		pilhaProdutosRecentes.empilhar(produtos[i]);
+    	}
+    	System.out.println("Pedido finalizado com sucesso!");
+    	System.out.println(pedido.toString());
     }
     
     public static void listarProdutosPedidosRecentes() {
-    	
-    	// TODO
+    	cabecalho();
+    	if (pilhaProdutosRecentes.vazia()) {
+    		System.out.println("Nenhum produto recente registrado.");
+    		return;
+    	}
+    	int k = lerOpcao("Quantos produtos recentes deseja visualizar?", Integer.class);
+    	try {
+    		Pilha<Produto> subPilha = pilhaProdutosRecentes.subPilha(k);
+    		System.out.println("Produtos mais recentemente pedidos:");
+    		System.out.println(subPilha.toString());
+    	} catch (IllegalArgumentException e) {
+    		System.out.println(e.getMessage());
+    	}
     }
     
 	public static void main(String[] args) {
